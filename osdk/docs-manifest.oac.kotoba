@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-shiharai-actor
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.shiharaiactorontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-shiharai-actor")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7437)
+    (:md/sha256 "613a3cad4e8bfafcda16fdc5e3cbc807abda1eb6075960297f12d8211b7db0ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 62693)
+    (:md/sha256 "da11213e8e5eef0fed9f1ee5e5b974fd315abef64d66af87efb8c7b895a680ed"))
+
+)

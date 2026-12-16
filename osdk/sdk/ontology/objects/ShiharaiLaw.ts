@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShiharaiJurisdiction } from './ShiharaiJurisdiction.js';
-import type { ShiharaiVerdict } from './ShiharaiVerdict.js';
+import type { ShiharaiProposal } from './ShiharaiProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,34 @@ import type {
 
 export namespace ShiharaiLaw {
   export type PropertyKeys =
-    | 'constraintType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'enactedAt'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionId'
-    | 'lawId'
-    | 'lawName'
-    | 'severity'
+    | 'isEnforced'
+    | 'lawBody'
+    | 'lawIdentifier'
+    | 'lawTitle'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly constrainedProposals: ShiharaiProposal.ObjectSet;
     readonly jurisdiction: $SingleLinkAccessor<ShiharaiJurisdiction>;
-    readonly verdicts: ShiharaiVerdict.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConstraintType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly constraintType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +67,12 @@ export namespace ShiharaiLaw {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +85,39 @@ export namespace ShiharaiLaw {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'IsEnforced'
      */
-    readonly jurisdictionId: $PropType['string'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LawId'
+     *   display name: 'LawBody'
      */
-    readonly lawId: $PropType['string'];
+    readonly lawBody: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LawName'
+     *   display name: 'LawIdentifier'
      */
-    readonly lawName: $PropType['string'] | undefined;
+    readonly lawIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'LawTitle'
      */
-    readonly severity: $PropType['integer'] | undefined;
+    readonly lawTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +151,17 @@ export interface ShiharaiLaw extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShiharaiLaw';
-  primaryKeyApiName: 'lawId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShiharaiLaw.ObjectSet;
     props: ShiharaiLaw.Props;
     linksType: ShiharaiLaw.Links;
     strictProps: ShiharaiLaw.StrictProps;
-    requiredProps: 'lawId';
+    requiredProps: 'entityId';
     apiName: 'ShiharaiLaw';
-    description: 'A legal rule or statute that the governor enforces during verdict evaluation.';
-    displayName: 'Law';
+    description: 'An enacted law or regulation that constrains payment decisions within a jurisdiction.';
+    displayName: 'Payment Law';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +169,25 @@ export interface ShiharaiLaw extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      constrainedProposals: $ObjectMetadata.Link<ShiharaiProposal, true>;
       jurisdiction: $ObjectMetadata.Link<ShiharaiJurisdiction, false>;
-      verdicts: $ObjectMetadata.Link<ShiharaiVerdict, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lawId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConstraintType'
+       *   display name: 'CanonicalTargetId'
        */
-      constraintType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +209,12 @@ export interface ShiharaiLaw extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +227,39 @@ export interface ShiharaiLaw extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'IsEnforced'
        */
-      jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LawId'
+       *   display name: 'LawBody'
        */
-      lawId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lawBody: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LawName'
+       *   display name: 'LawIdentifier'
        */
-      lawName: $PropertyDef<'string', 'nullable', 'single'>;
+      lawIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'LawTitle'
        */
-      severity: $PropertyDef<'integer', 'nullable', 'single'>;
+      lawTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface ShiharaiLaw extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShiharaiLaw';
     status: 'ACTIVE';
-    titleProperty: 'lawId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const ShiharaiLaw = {
   type: 'object',
   apiName: 'ShiharaiLaw',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lawId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShiharaiLaw',

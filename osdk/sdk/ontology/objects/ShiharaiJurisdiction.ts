@@ -17,15 +17,19 @@ import type {
 
 export namespace ShiharaiJurisdiction {
   export type PropertyKeys =
-    | 'active'
-    | 'ceilingAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionId'
-    | 'regionCode'
+    | 'isActive'
+    | 'jurisdictionCode'
+    | 'jurisdictionName'
+    | 'maxPaymentCeiling'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,15 +41,9 @@ export namespace ShiharaiJurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CeilingAmount'
-     */
-    readonly ceilingAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,15 +53,15 @@ export namespace ShiharaiJurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,15 +77,45 @@ export namespace ShiharaiJurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'IsActive'
      */
-    readonly jurisdictionId: $PropType['string'];
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'JurisdictionCode'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly jurisdictionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'JurisdictionName'
+     */
+    readonly jurisdictionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxPaymentCeiling'
+     */
+    readonly maxPaymentCeiling: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +149,17 @@ export interface ShiharaiJurisdiction extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShiharaiJurisdiction';
-  primaryKeyApiName: 'jurisdictionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShiharaiJurisdiction.ObjectSet;
     props: ShiharaiJurisdiction.Props;
     linksType: ShiharaiJurisdiction.Links;
     strictProps: ShiharaiJurisdiction.StrictProps;
-    requiredProps: 'jurisdictionId';
+    requiredProps: 'entityId';
     apiName: 'ShiharaiJurisdiction';
-    description: 'A jurisdictional boundary that constrains which payments may be processed.';
-    displayName: 'Jurisdiction';
+    description: 'A registered jurisdiction that defines the legal and regulatory scope for payment decisions.';
+    displayName: 'Payment Jurisdiction';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +167,24 @@ export interface ShiharaiJurisdiction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       laws: $ObjectMetadata.Link<ShiharaiLaw, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jurisdictionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CeilingAmount'
-       */
-      ceilingAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,15 +194,15 @@ export interface ShiharaiJurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +218,45 @@ export interface ShiharaiJurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'IsActive'
        */
-      jurisdictionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'JurisdictionCode'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'JurisdictionName'
+       */
+      jurisdictionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxPaymentCeiling'
+       */
+      maxPaymentCeiling: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface ShiharaiJurisdiction extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShiharaiJurisdiction';
     status: 'ACTIVE';
-    titleProperty: 'jurisdictionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const ShiharaiJurisdiction = {
   type: 'object',
   apiName: 'ShiharaiJurisdiction',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jurisdictionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShiharaiJurisdiction',

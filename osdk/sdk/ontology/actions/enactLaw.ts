@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enactLaw {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    constraintType: {
-      displayName: 'ConstraintType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +35,12 @@ export namespace enactLaw {
       nullable: true;
       type: 'timestamp';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,29 +53,41 @@ export namespace enactLaw {
       nullable: false;
       type: 'string';
     };
-    jurisdictionId: {
-      displayName: 'JurisdictionId';
+    isEnforced: {
+      displayName: 'IsEnforced';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lawBody: {
+      displayName: 'LawBody';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    lawIdentifier: {
+      displayName: 'LawIdentifier';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    lawTitle: {
+      displayName: 'LawTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lawId: {
-      displayName: 'LawId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    lawName: {
-      displayName: 'LawName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    severity: {
-      displayName: 'Severity';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,10 @@ export namespace enactLaw {
   };
 
   /**
-   * Register a new legal constraint that the governor must enforce.
+   * Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline.
    */
   export interface Params {
-    readonly constraintType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +115,23 @@ export namespace enactLaw {
 
     readonly enactedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lawId: ActionParam.PrimitiveType<'string'>;
+    readonly lawBody: ActionParam.PrimitiveType<'string'>;
 
-    readonly lawName: ActionParam.PrimitiveType<'string'>;
+    readonly lawIdentifier: ActionParam.PrimitiveType<'string'>;
 
-    readonly severity: ActionParam.PrimitiveType<'integer'>;
+    readonly lawTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace enactLaw {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new legal constraint that the governor must enforce.
+     * Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enactLaw.Params,
@@ -132,29 +156,32 @@ export namespace enactLaw {
 }
 
 /**
- * Register a new legal constraint that the governor must enforce.
+ * Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} constraintType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [enactedAt]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionId]
- * @param {ActionParam.PrimitiveType<"string">} lawId
- * @param {ActionParam.PrimitiveType<"string">} lawName
- * @param {ActionParam.PrimitiveType<"integer">} severity
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
+ * @param {ActionParam.PrimitiveType<"string">} lawBody
+ * @param {ActionParam.PrimitiveType<"string">} lawIdentifier
+ * @param {ActionParam.PrimitiveType<"string">} lawTitle
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enactLaw extends ActionDefinition<enactLaw.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enactLaw';
-    description: 'Register a new legal constraint that the governor must enforce.';
+    description: 'Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline.';
     displayName: 'Enact Law';
     modifiedEntities: {
       ShiharaiLaw: {

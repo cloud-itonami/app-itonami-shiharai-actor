@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    ceilingAmount: {
-      displayName: 'CeilingAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,17 +23,17 @@ export namespace registerJurisdiction {
       nullable: false;
       type: 'timestamp';
     };
-    effectiveFrom: {
-      displayName: 'EffectiveFrom';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,16 +47,46 @@ export namespace registerJurisdiction {
       nullable: false;
       type: 'string';
     };
-    jurisdictionId: {
-      displayName: 'JurisdictionId';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    jurisdictionCode: {
+      displayName: 'JurisdictionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    regionCode: {
-      displayName: 'RegionCode';
+    jurisdictionName: {
+      displayName: 'JurisdictionName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    maxPaymentCeiling: {
+      displayName: 'MaxPaymentCeiling';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +104,34 @@ export namespace registerJurisdiction {
   };
 
   /**
-   * Register a new jurisdiction with its ceiling amount and effective date.
+   * Registers a new payment jurisdiction with its code, name, and maximum payment ceiling.
    */
   export interface Params {
-    readonly active: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly ceilingAmount: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionId: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly regionCode: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly jurisdictionName: ActionParam.PrimitiveType<'string'>;
+
+    readonly maxPaymentCeiling?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerJurisdiction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new jurisdiction with its ceiling amount and effective date.
+     * Registers a new payment jurisdiction with its code, name, and maximum payment ceiling.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerJurisdiction.Params,
@@ -124,28 +156,32 @@ export namespace registerJurisdiction {
 }
 
 /**
- * Register a new jurisdiction with its ceiling amount and effective date.
+ * Registers a new payment jurisdiction with its code, name, and maximum payment ceiling.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} active
- * @param {ActionParam.PrimitiveType<"double">} ceilingAmount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveFrom]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionId
- * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionName
+ * @param {ActionParam.PrimitiveType<"double">} [maxPaymentCeiling]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerJurisdiction extends ActionDefinition<registerJurisdiction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerJurisdiction';
-    description: 'Register a new jurisdiction with its ceiling amount and effective date.';
+    description: 'Registers a new payment jurisdiction with its code, name, and maximum payment ceiling.';
     displayName: 'Register Jurisdiction';
     modifiedEntities: {
       ShiharaiJurisdiction: {

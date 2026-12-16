@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shiharai-actor under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objShiharaiInvoice = defineObject({
   apiName: "ShiharaiInvoice",
-  displayName: "Invoice",
-  pluralDisplayName: "Invoices",
-  description: "An incoming supplier invoice that triggers a payment decision.",
-  primaryKeyPropertyApiName: "invoiceId",
-  titlePropertyApiName: "invoiceId",
+  displayName: "Supplier Invoice",
+  pluralDisplayName: "Supplier Invoices",
+  description: "An incoming supplier invoice that triggers the payment decision pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    invoiceId: str(),
+    entityId: str(),
     supplierName: str(),
+    invoiceNumber: str(),
     totalAmount: dbl(),
-    issueDate: ts(),
-    currency: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    currencyCode: str(),
+    invoiceDate: ts(),
+    dueDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,19 +157,22 @@ export const objShiharaiProposal = defineObject({
   displayName: "Payment Proposal",
   pluralDisplayName: "Payment Proposals",
   description: "An advisor-generated proposal that a payment may be scheduled against an invoice.",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "proposalId",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proposalId: str(),
+    entityId: str(),
     proposedAmount: dbl(),
+    proposedCurrency: str(),
     proposedDate: ts(),
-    rationale: str(),
-    invoiceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    advisorRationale: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,22 +182,24 @@ export const objShiharaiVerdict = defineObject({
   apiName: "ShiharaiVerdict",
   displayName: "Governor Verdict",
   pluralDisplayName: "Governor Verdicts",
-  description: "An independent governor decision that either permits or refuses a payment proposal.",
-  primaryKeyPropertyApiName: "verdictId",
-  titlePropertyApiName: "verdictId",
+  description: "An independent Governor decision that either permits or refuses a payment proposal.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    verdictId: str(),
-    decision: str(),
+    entityId: str(),
+    verdictOutcome: str(),
+    governorId: str(),
     refusalReason: str(),
-    conformanceScore: dbl(),
+    conformanceDigest: str(),
     decidedAt: ts(),
-    proposalId: str(),
-    lawId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,21 +209,24 @@ export const objShiharaiLedgerEntry = defineObject({
   apiName: "ShiharaiLedgerEntry",
   displayName: "Ledger Entry",
   pluralDisplayName: "Ledger Entrys",
-  description: "An append-only record of a scheduling or release decision.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
+  description: "An append-only ledger record capturing a payment decision event.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryId: str(),
+    entityId: str(),
+    entrySequence: int(),
     eventType: str(),
+    eventPayload: str(),
     recordedAt: ts(),
-    immutable: bool(),
-    amount: dbl(),
-    verdictId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isImmutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,22 +234,26 @@ export const objShiharaiLedgerEntry = defineObject({
 
 export const objShiharaiJurisdiction = defineObject({
   apiName: "ShiharaiJurisdiction",
-  displayName: "Jurisdiction",
-  pluralDisplayName: "Jurisdictions",
-  description: "A jurisdictional boundary that constrains which payments may be processed.",
-  primaryKeyPropertyApiName: "jurisdictionId",
-  titlePropertyApiName: "jurisdictionId",
+  displayName: "Payment Jurisdiction",
+  pluralDisplayName: "Payment Jurisdictions",
+  description: "A registered jurisdiction that defines the legal and regulatory scope for payment decisions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    jurisdictionId: str(),
-    regionCode: str(),
-    active: bool(),
-    ceilingAmount: dbl(),
-    effectiveFrom: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    jurisdictionCode: str(),
+    jurisdictionName: str(),
+    registeredAt: ts(),
+    isActive: bool(),
+    maxPaymentCeiling: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,23 +261,26 @@ export const objShiharaiJurisdiction = defineObject({
 
 export const objShiharaiLaw = defineObject({
   apiName: "ShiharaiLaw",
-  displayName: "Law",
-  pluralDisplayName: "Laws",
-  description: "A legal rule or statute that the governor enforces during verdict evaluation.",
-  primaryKeyPropertyApiName: "lawId",
-  titlePropertyApiName: "lawId",
+  displayName: "Payment Law",
+  pluralDisplayName: "Payment Laws",
+  description: "An enacted law or regulation that constrains payment decisions within a jurisdiction.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    lawId: str(),
-    lawName: str(),
-    constraintType: str(),
-    severity: int(),
+    entityId: str(),
+    lawIdentifier: str(),
+    lawTitle: str(),
+    lawBody: str(),
     enactedAt: ts(),
-    jurisdictionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isEnforced: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -242,7 +306,7 @@ export const linkInvoiceHasProposal = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "invoiceId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkProposalReceivedVerdict = defineLink({
@@ -265,11 +329,11 @@ export const linkProposalReceivedVerdict = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proposalId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkVerdictProducedLedgerEntry = defineLink({
-  apiName: "verdictProducedLedgerEntry",
+export const linkVerdictRecordedInLedger = defineLink({
+  apiName: "verdictRecordedInLedger",
   one: {
     object: objShiharaiVerdict,
     metadata: {
@@ -288,11 +352,11 @@ export const linkVerdictProducedLedgerEntry = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "verdictId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkJurisdictionConstrainsLaw = defineLink({
-  apiName: "jurisdictionConstrainsLaw",
+export const linkJurisdictionGovernsLaw = defineLink({
+  apiName: "jurisdictionGovernsLaw",
   one: {
     object: objShiharaiJurisdiction,
     metadata: {
@@ -311,22 +375,22 @@ export const linkJurisdictionConstrainsLaw = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jurisdictionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkLawEnforcedByVerdict = defineLink({
-  apiName: "lawEnforcedByVerdict",
+export const linkLawConstrainsProposal = defineLink({
+  apiName: "lawConstrainsProposal",
   one: {
     object: objShiharaiLaw,
     metadata: {
-      apiName: "verdicts",
-      displayName: "verdicts",
-      pluralDisplayName: "verdicts",
+      apiName: "constrainedProposals",
+      displayName: "constrainedProposals",
+      pluralDisplayName: "constrainedProposals",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objShiharaiVerdict,
+    object: objShiharaiProposal,
     metadata: {
       apiName: "law",
       displayName: "law",
@@ -334,20 +398,66 @@ export const linkLawEnforcedByVerdict = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "lawId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shiharaiActorOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "shiharaiActorOntologyGovernedRecords",
+      displayName: "shiharaiActorOntologyGovernedRecords",
+      pluralDisplayName: "shiharaiActorOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShiharaiInvoice,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shiharaiActorOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shiharaiActorOntologyDomainItems",
+      displayName: "shiharaiActorOntologyDomainItems",
+      pluralDisplayName: "shiharaiActorOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShiharaiInvoice,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionProposeShiharai = defineCreateObjectAction({
   objectType: objShiharaiProposal,
   apiName: "propose-shiharai",
   displayName: "Propose Payment",
-  description: "Create a new payment proposal against an invoice, acting as the advisor node.",
+  description: "Creates a new payment proposal from an advisor node against an invoice, recording the proposed amount, date, and rationale.",
   status: "active",
   parameterConfiguration: {
-    proposalId: reqStr(),
+    entityId: reqStr(),
     proposedAmount: reqDbl(),
+    proposedCurrency: reqStr(),
     proposedDate: reqTs(),
-    rationale: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,14 +469,14 @@ export const actionProposeShiharai = defineCreateObjectAction({
 export const actionGovernVerdict = defineCreateObjectAction({
   objectType: objShiharaiVerdict,
   apiName: "govern-verdict",
-  displayName: "Issue Verdict",
-  description: "Evaluate a proposal against jurisdiction and law constraints and emit a permit or refuse verdict.",
+  displayName: "Govern Verdict",
+  description: "Records an independent Governor decision (PERMIT, REFUSE, or ESCALATE) on a payment proposal, applying conformance checks and egress posture.",
   status: "active",
   parameterConfiguration: {
-    verdictId: reqStr(),
-    decision: reqStr(),
+    entityId: reqStr(),
+    verdictOutcome: reqStr(),
+    governorId: reqStr(),
     refusalReason: reqStr(),
-    conformanceScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,13 +489,13 @@ export const actionAppendLedgerEntry = defineCreateObjectAction({
   objectType: objShiharaiLedgerEntry,
   apiName: "append-ledger-entry",
   displayName: "Append Ledger Entry",
-  description: "Append an immutable record to the ledger when a verdict is issued.",
+  description: "Appends an immutable event record to the append-only ledger, capturing a decision event with its full payload.",
   status: "active",
   parameterConfiguration: {
-    entryId: reqStr(),
+    entityId: reqStr(),
+    entrySequence: reqInt(),
     eventType: reqStr(),
-    recordedAt: reqTs(),
-    immutable: reqBool(),
+    eventPayload: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +508,13 @@ export const actionRegisterJurisdiction = defineCreateObjectAction({
   objectType: objShiharaiJurisdiction,
   apiName: "register-jurisdiction",
   displayName: "Register Jurisdiction",
-  description: "Register a new jurisdiction with its ceiling amount and effective date.",
+  description: "Registers a new payment jurisdiction with its code, name, and maximum payment ceiling.",
   status: "active",
   parameterConfiguration: {
-    jurisdictionId: reqStr(),
-    regionCode: reqStr(),
-    active: reqBool(),
-    ceilingAmount: reqDbl(),
+    entityId: reqStr(),
+    jurisdictionCode: reqStr(),
+    jurisdictionName: reqStr(),
+    registeredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +527,13 @@ export const actionEnactLaw = defineCreateObjectAction({
   objectType: objShiharaiLaw,
   apiName: "enact-law",
   displayName: "Enact Law",
-  description: "Register a new legal constraint that the governor must enforce.",
+  description: "Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline.",
   status: "active",
   parameterConfiguration: {
-    lawId: reqStr(),
-    lawName: reqStr(),
-    constraintType: reqStr(),
-    severity: reqInt(),
+    entityId: reqStr(),
+    lawIdentifier: reqStr(),
+    lawTitle: reqStr(),
+    lawBody: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
