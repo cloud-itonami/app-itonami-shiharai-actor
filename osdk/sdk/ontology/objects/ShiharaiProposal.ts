@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShiharaiInvoice } from './ShiharaiInvoice.js';
 import type { ShiharaiVerdict } from './ShiharaiVerdict.js';
+import type { ShiharaiLaw } from './ShiharaiLaw.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,40 @@ import type {
 
 export namespace ShiharaiProposal {
   export type PropertyKeys =
+    | 'advisorRationale'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invoiceId'
-    | 'proposalId'
+    | 'ontologyVerificationState'
     | 'proposedAmount'
+    | 'proposedCurrency'
     | 'proposedDate'
-    | 'rationale'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly invoice: $SingleLinkAccessor<ShiharaiInvoice>;
+    readonly law: $SingleLinkAccessor<ShiharaiLaw>;
     readonly verdicts: ShiharaiVerdict.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AdvisorRationale'
+     */
+    readonly advisorRationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +68,12 @@ export namespace ShiharaiProposal {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -63,15 +86,9 @@ export namespace ShiharaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'InvoiceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invoiceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProposalId'
-     */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +98,21 @@ export namespace ShiharaiProposal {
     /**
      *   property status: active
      *
+     *   display name: 'ProposedCurrency'
+     */
+    readonly proposedCurrency: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProposedDate'
      */
     readonly proposedDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,14 +146,14 @@ export interface ShiharaiProposal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShiharaiProposal';
-  primaryKeyApiName: 'proposalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShiharaiProposal.ObjectSet;
     props: ShiharaiProposal.Props;
     linksType: ShiharaiProposal.Links;
     strictProps: ShiharaiProposal.StrictProps;
-    requiredProps: 'proposalId';
+    requiredProps: 'entityId';
     apiName: 'ShiharaiProposal';
     description: 'An advisor-generated proposal that a payment may be scheduled against an invoice.';
     displayName: 'Payment Proposal';
@@ -141,19 +164,32 @@ export interface ShiharaiProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       invoice: $ObjectMetadata.Link<ShiharaiInvoice, false>;
+      law: $ObjectMetadata.Link<ShiharaiLaw, false>;
       verdicts: $ObjectMetadata.Link<ShiharaiVerdict, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AdvisorRationale'
+       */
+      advisorRationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +205,12 @@ export interface ShiharaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -181,15 +223,9 @@ export interface ShiharaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvoiceId'
+       *   display name: 'OntologyVerificationState'
        */
-      invoiceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProposalId'
-       */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +235,21 @@ export interface ShiharaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ProposedCurrency'
+       */
+      proposedCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProposedDate'
        */
       proposedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RepositoryAnchorId'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +265,7 @@ export interface ShiharaiProposal extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShiharaiProposal';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +275,7 @@ export const ShiharaiProposal = {
   type: 'object',
   apiName: 'ShiharaiProposal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShiharaiProposal',

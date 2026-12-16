@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shiharai-actor-v1",
   "ontologyApiName": "cloudItonamiAppItonamiShiharaiActor",
-  "ontologySha256": "584715d899a21d186d65fdb53e1ae2c58b79305a9d8d2ca4d36b8cb574835d7f",
-  "ontologyMetadataSha256": "54b48603d1f5ef1c1daeeb7dcec47ab57ba0c06ba145d0e664dd08f3c842491b",
-  "sdkTreeSha256": "18668d245dbafe927a84cb2729ec54250dc6801d349381e8f0dacdfa1332d04c",
-  "fileCount": 19,
+  "ontologySha256": "71829097091159aebb471dc68a2a3ced12a433cb921a2486bf8f177293105e4f",
+  "ontologyMetadataSha256": "1476df7b4665f428962fd9a13a8ce4abfba869e23e4f1aea4c69de8bd8402824",
+  "sdkTreeSha256": "8bdeea4731257ee6a6809aeca28a19fcfd1d1abae9f54a1f69513a087730691d",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "72614ae46098aecab355cf0faa4f891dc27fe801c81a82c0ab502ee37d38c710"
+      "sha256": "881f0bdc57bf9bcaf9232c97bffe770ebe7fb2745b4d444c49e8c3e99791e2eb"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "15b8cada2c623e880a037d1085330a89bf60edd85cb032632d34a126d41c965a"
+      "sha256": "21aab130036e974b7a73a4696257e101c47a2b187d286694abd5c052b81e5789"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/appendLedgerEntry.ts",
-      "sha256": "d8362bcab734181c9986ef22b4ed6ad600a3d8a312860b2018d51d74598459e9"
+      "sha256": "442d44ddd8eca258b45255b4b9facb03a847bc94c9c12354f1d159af8be4b9c6"
     },
     {
       "path": "sdk/ontology/actions/enactLaw.ts",
-      "sha256": "82c9adfbcf23ad9b100269b065b7b74495799437ba2179f2a796378af69c707e"
+      "sha256": "8a240189462abba7a334783b1fd6dc4cf73dfb15dec16f99c2cf3a714c73a1f9"
     },
     {
       "path": "sdk/ontology/actions/governVerdict.ts",
-      "sha256": "ae6b5a51671ab73b6d5abdf72578aa0254dfa4657d63ffcf53fc713b3b6bb8fa"
+      "sha256": "6db6bd85300898b0793ef6f91701499547ac0ae7845433ef26d9dc22afa69ec7"
     },
     {
       "path": "sdk/ontology/actions/proposeShiharai.ts",
-      "sha256": "c55a9a61efbd47e2eb228a11c8bf97bcc937ab854038b4db45f9e2bb818aa997"
+      "sha256": "a9876d108e3016ea2413ed4e121df2b8bd6c797d11e7ae1829448943cc7d57d7"
     },
     {
       "path": "sdk/ontology/actions/registerJurisdiction.ts",
-      "sha256": "2d55ab50bff064b30324a05ecedd114f8fee58d593a9618f27139217c58d1523"
+      "sha256": "2190ffba7be805ff2255e592d4f6d51b10269ed5dd225f790bae07a253c69c83"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "c07b67ef64e63ca13bcbda14705e03ca288670fb637cbee163d83644e9786978"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "1bbe219064c2a8a2c790367a4c7300cd2deba2d57024e3fa07a8d9b41729a76e"
+      "sha256": "3ddf1a984c80e1e09956edb96e6e39c0f8c880212b19b8093858d1f2d7a0eaf4"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "bf74715794b11f2c3f52e48bbc4ff027e6760395b96c1e7e28eab44e33943ccd"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "6c443b96dc69f23ea456f2f76ef5df142a292a8d0890818a6545940a6da726cf"
     },
     {
       "path": "sdk/ontology/objects/ShiharaiInvoice.ts",
-      "sha256": "8124cebe5d6306f7b611c6e85d0c99c672e1267ffe0c84125523b8dc6199afc4"
+      "sha256": "3bcea05f11cf6d422116248e62dc0585378937728a4e13b332b756f458c7b3b7"
     },
     {
       "path": "sdk/ontology/objects/ShiharaiJurisdiction.ts",
-      "sha256": "995171130d5a6ddd2b5e80b4f3f41f5ea6caef5b6677f62f7b80053ceaa74378"
+      "sha256": "de3ca1032d250aa6f7842dbd9a4113a5f18cf340a3d27d2b16c2c3980ad7578b"
     },
     {
       "path": "sdk/ontology/objects/ShiharaiLaw.ts",
-      "sha256": "6bb0341832a3316e12eca0574ad910360548e898eaa54765e7376ab4e53e595a"
+      "sha256": "c650b4f5386720d5a43fdb2e636373f1adbbdcfe34eda931fe759a1891e00fd5"
     },
     {
       "path": "sdk/ontology/objects/ShiharaiLedgerEntry.ts",
-      "sha256": "80ac2d0ec1414ba0969b948ab9608061ab7927f7896126cf9f894fee9410c19c"
+      "sha256": "df8f8d4a07542295b82304d76727c8b4df380f2fd93fe4576a06287ca79285b2"
     },
     {
       "path": "sdk/ontology/objects/ShiharaiProposal.ts",
-      "sha256": "fff914ee5f01c87c5ef173cdc2ead370f43b79f0a0275648f9fb59b9280ae50b"
+      "sha256": "d1cc4c58f70612d90409df581cb70d756c006d42c714a921520412c87ebdbd13"
     },
     {
       "path": "sdk/ontology/objects/ShiharaiVerdict.ts",
-      "sha256": "a8ccc249a45e348e23c6c231c06a4e8b3144b197658d4b587fd9e470bfac6cf4"
+      "sha256": "4c35e296cbaa44a7e217a979075a1a19acfbdf7f4bdc22a218450bec7675e20e"
     },
     {
       "path": "sdk/ontology/queries.ts",

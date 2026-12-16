@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShiharaiProposal } from './ShiharaiProposal.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +19,36 @@ import type {
 
 export namespace ShiharaiInvoice {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currency'
+    | 'currencyCode'
+    | 'dueDate'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invoiceId'
-    | 'issueDate'
+    | 'invoiceDate'
+    | 'invoiceNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'supplierName'
     | 'totalAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly proposals: ShiharaiProposal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +58,27 @@ export namespace ShiharaiInvoice {
     /**
      *   property status: active
      *
-     *   display name: 'Currency'
+     *   display name: 'CurrencyCode'
      */
-    readonly currency: $PropType['string'] | undefined;
+    readonly currencyCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DueDate'
+     */
+    readonly dueDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,15 +94,27 @@ export namespace ShiharaiInvoice {
     /**
      *   property status: active
      *
-     *   display name: 'InvoiceId'
+     *   display name: 'InvoiceDate'
      */
-    readonly invoiceId: $PropType['string'];
+    readonly invoiceDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssueDate'
+     *   display name: 'InvoiceNumber'
      */
-    readonly issueDate: $PropType['timestamp'] | undefined;
+    readonly invoiceNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +160,17 @@ export interface ShiharaiInvoice extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShiharaiInvoice';
-  primaryKeyApiName: 'invoiceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShiharaiInvoice.ObjectSet;
     props: ShiharaiInvoice.Props;
     linksType: ShiharaiInvoice.Links;
     strictProps: ShiharaiInvoice.StrictProps;
-    requiredProps: 'invoiceId';
+    requiredProps: 'entityId';
     apiName: 'ShiharaiInvoice';
-    description: 'An incoming supplier invoice that triggers a payment decision.';
-    displayName: 'Invoice';
+    description: 'An incoming supplier invoice that triggers the payment decision pipeline.';
+    displayName: 'Supplier Invoice';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +178,26 @@ export interface ShiharaiInvoice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       proposals: $ObjectMetadata.Link<ShiharaiProposal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'invoiceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +207,27 @@ export interface ShiharaiInvoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Currency'
+       *   display name: 'CurrencyCode'
        */
-      currency: $PropertyDef<'string', 'nullable', 'single'>;
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DueDate'
+       */
+      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +243,27 @@ export interface ShiharaiInvoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvoiceId'
+       *   display name: 'InvoiceDate'
        */
-      invoiceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      invoiceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssueDate'
+       *   display name: 'InvoiceNumber'
        */
-      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      invoiceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +291,7 @@ export interface ShiharaiInvoice extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShiharaiInvoice';
     status: 'ACTIVE';
-    titleProperty: 'invoiceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +301,7 @@ export const ShiharaiInvoice = {
   type: 'object',
   apiName: 'ShiharaiInvoice',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'invoiceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShiharaiInvoice',

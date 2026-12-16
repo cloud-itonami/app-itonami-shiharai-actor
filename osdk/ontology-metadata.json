@@ -2,7 +2,7 @@
   "actionTypes": {
     "append-ledger-entry": {
       "apiName": "append-ledger-entry",
-      "description": "Append an immutable record to the ledger when a verdict is issued.",
+      "description": "Appends an immutable event record to the append-only ledger, capturing a decision event with its full payload.",
       "displayName": "Append Ledger Entry",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "amount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Amount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -38,12 +38,30 @@
           "required": true,
           "typeClasses": []
         },
-        "entryId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entrySequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EntrySequence",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventPayload": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventPayload",
           "required": true,
           "typeClasses": []
         },
@@ -118,13 +136,22 @@
             }
           }
         },
-        "immutable": {
+        "isImmutable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Immutable",
-          "required": true,
+          "displayName": "IsImmutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "recordedAt": {
@@ -133,7 +160,16 @@
           },
           "description": "",
           "displayName": "RecordedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdictId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerdictId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.append-ledger-entry",
@@ -169,7 +196,7 @@
     },
     "enact-law": {
       "apiName": "enact-law",
-      "description": "Register a new legal constraint that the governor must enforce.",
+      "description": "Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline.",
       "displayName": "Enact Law",
       "operations": [
         {
@@ -178,13 +205,13 @@
         }
       ],
       "parameters": {
-        "constraintType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConstraintType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -214,6 +241,15 @@
           "required": false,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -276,40 +312,58 @@
             }
           }
         },
-        "jurisdictionId": {
+        "isEnforced": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "JurisdictionId",
+          "displayName": "IsEnforced",
           "required": false,
           "typeClasses": []
         },
-        "lawId": {
+        "lawBody": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LawId",
+          "displayName": "LawBody",
           "required": true,
           "typeClasses": []
         },
-        "lawName": {
+        "lawIdentifier": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LawName",
+          "displayName": "LawIdentifier",
           "required": true,
           "typeClasses": []
         },
-        "severity": {
+        "lawTitle": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Severity",
+          "displayName": "LawTitle",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,8 +390,8 @@
     },
     "govern-verdict": {
       "apiName": "govern-verdict",
-      "description": "Evaluate a proposal against jurisdiction and law constraints and emit a permit or refuse verdict.",
-      "displayName": "Issue Verdict",
+      "description": "Records an independent Governor decision (PERMIT, REFUSE, or ESCALATE) on a payment proposal, applying conformance checks and egress posture.",
+      "displayName": "Govern Verdict",
       "operations": [
         {
           "objectTypeApiName": "ShiharaiVerdict",
@@ -345,13 +399,22 @@
         }
       ],
       "parameters": {
-        "conformanceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConformanceScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conformanceDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConformanceDigest",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -372,21 +435,21 @@
           "required": false,
           "typeClasses": []
         },
-        "decision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Decision",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -452,21 +515,21 @@
             }
           }
         },
-        "lawId": {
+        "governorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LawId",
-          "required": false,
+          "displayName": "GovernorId",
+          "required": true,
           "typeClasses": []
         },
-        "proposalId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -477,6 +540,15 @@
           "description": "",
           "displayName": "RefusalReason",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -497,12 +569,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verdictId": {
+        "verdictOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerdictId",
+          "displayName": "VerdictOutcome",
           "required": true,
           "typeClasses": []
         }
@@ -512,7 +584,7 @@
     },
     "propose-shiharai": {
       "apiName": "propose-shiharai",
-      "description": "Create a new payment proposal against an invoice, acting as the advisor node.",
+      "description": "Creates a new payment proposal from an advisor node against an invoice, recording the proposed amount, date, and rationale.",
       "displayName": "Propose Payment",
       "operations": [
         {
@@ -521,6 +593,24 @@
         }
       ],
       "parameters": {
+        "advisorRationale": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdvisorRationale",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -536,6 +626,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,22 +700,13 @@
             }
           }
         },
-        "invoiceId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvoiceId",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "proposalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProposalId",
-          "required": true,
           "typeClasses": []
         },
         "proposedAmount": {
@@ -625,6 +715,15 @@
           },
           "description": "",
           "displayName": "ProposedAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposedCurrency": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposedCurrency",
           "required": true,
           "typeClasses": []
         },
@@ -637,13 +736,13 @@
           "required": true,
           "typeClasses": []
         },
-        "rationale": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +769,7 @@
     },
     "register-jurisdiction": {
       "apiName": "register-jurisdiction",
-      "description": "Register a new jurisdiction with its ceiling amount and effective date.",
+      "description": "Registers a new payment jurisdiction with its code, name, and maximum payment ceiling.",
       "displayName": "Register Jurisdiction",
       "operations": [
         {
@@ -679,22 +778,13 @@
         }
       ],
       "parameters": {
-        "active": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Active",
-          "required": true,
-          "typeClasses": []
-        },
-        "ceilingAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CeilingAmount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -706,21 +796,21 @@
           "required": true,
           "typeClasses": []
         },
-        "effectiveFrom": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EffectiveFrom",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -786,22 +876,67 @@
             }
           }
         },
-        "jurisdictionId": {
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "jurisdictionCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JurisdictionId",
+          "displayName": "JurisdictionCode",
           "required": true,
           "typeClasses": []
         },
-        "regionCode": {
+        "jurisdictionName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionCode",
+          "displayName": "JurisdictionName",
           "required": true,
+          "typeClasses": []
+        },
+        "maxPaymentCeiling": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxPaymentCeiling",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -829,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shiharai-actor under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ShiharaiInvoice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -954,22 +1081,52 @@
           "linkTypeRid": "ri.ShiharaiInvoice.invoice-has-proposal.ShiharaiProposal",
           "objectTypeApiName": "ShiharaiProposal",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shiharai-actor-ontology-to-repository-anchor.ShiharaiInvoice",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shiharai-actor-ontology-to-canonical-parent.ShiharaiInvoice",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ShiharaiInvoice",
         "datasources": [],
-        "description": "An incoming supplier invoice that triggers a payment decision.",
-        "displayName": "Invoice",
+        "description": "An incoming supplier invoice that triggers the payment decision pipeline.",
+        "displayName": "Supplier Invoice",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "invoiceId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiharaiInvoice.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -982,12 +1139,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currency": {
+          "currencyCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Currency",
-            "rid": "ri.ShiharaiInvoice.currency",
+            "displayName": "CurrencyCode",
+            "rid": "ri.ShiharaiInvoice.currencyCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dueDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DueDate",
+            "rid": "ri.ShiharaiInvoice.dueDate",
             "status": {
               "type": "active"
             },
@@ -1000,6 +1169,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShiharaiInvoice.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShiharaiInvoice.entityId",
             "status": {
               "type": "active"
             },
@@ -1030,24 +1211,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invoiceId": {
+          "invoiceDate": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "InvoiceId",
-            "rid": "ri.ShiharaiInvoice.invoiceId",
+            "displayName": "InvoiceDate",
+            "rid": "ri.ShiharaiInvoice.invoiceDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issueDate": {
+          "invoiceNumber": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IssueDate",
-            "rid": "ri.ShiharaiInvoice.issueDate",
+            "displayName": "InvoiceNumber",
+            "rid": "ri.ShiharaiInvoice.invoiceNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiharaiInvoice.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiharaiInvoice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1105,14 +1310,14 @@
         },
         "rid": "ri.ShiharaiInvoice",
         "status": "ACTIVE",
-        "titleProperty": "invoiceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShiharaiJurisdiction": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,7 +1329,7 @@
           "apiName": "laws",
           "cardinality": "MANY",
           "displayName": "laws",
-          "linkTypeRid": "ri.ShiharaiJurisdiction.jurisdiction-constrains-law.ShiharaiLaw",
+          "linkTypeRid": "ri.ShiharaiJurisdiction.jurisdiction-governs-law.ShiharaiLaw",
           "objectTypeApiName": "ShiharaiLaw",
           "status": "ACTIVE"
         }
@@ -1133,34 +1338,22 @@
         "aliases": [],
         "apiName": "ShiharaiJurisdiction",
         "datasources": [],
-        "description": "A jurisdictional boundary that constrains which payments may be processed.",
-        "displayName": "Jurisdiction",
+        "description": "A registered jurisdiction that defines the legal and regulatory scope for payment decisions.",
+        "displayName": "Payment Jurisdiction",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jurisdictionId",
+        "primaryKey": "entityId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.ShiharaiJurisdiction.active",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ceilingAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CeilingAmount",
-            "rid": "ri.ShiharaiJurisdiction.ceilingAmount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiharaiJurisdiction.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1179,24 +1372,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "effectiveFrom": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveFrom",
-            "rid": "ri.ShiharaiJurisdiction.effectiveFrom",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShiharaiJurisdiction.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShiharaiJurisdiction.entityId",
             "status": {
               "type": "active"
             },
@@ -1227,24 +1420,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionId": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "JurisdictionId",
-            "rid": "ri.ShiharaiJurisdiction.jurisdictionId",
+            "displayName": "IsActive",
+            "rid": "ri.ShiharaiJurisdiction.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionCode": {
+          "jurisdictionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionCode",
-            "rid": "ri.ShiharaiJurisdiction.regionCode",
+            "displayName": "JurisdictionCode",
+            "rid": "ri.ShiharaiJurisdiction.jurisdictionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdictionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionName",
+            "rid": "ri.ShiharaiJurisdiction.jurisdictionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxPaymentCeiling": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxPaymentCeiling",
+            "rid": "ri.ShiharaiJurisdiction.maxPaymentCeiling",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiharaiJurisdiction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.ShiharaiJurisdiction.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiharaiJurisdiction.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1278,14 +1531,14 @@
         },
         "rid": "ri.ShiharaiJurisdiction",
         "status": "ACTIVE",
-        "titleProperty": "jurisdictionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShiharaiLaw": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1297,17 +1550,17 @@
           "apiName": "jurisdiction",
           "cardinality": "ONE",
           "displayName": "jurisdiction",
-          "foreignKeyPropertyApiName": "jurisdictionId",
-          "linkTypeRid": "ri.ShiharaiJurisdiction.jurisdiction-constrains-law.ShiharaiLaw",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShiharaiJurisdiction.jurisdiction-governs-law.ShiharaiLaw",
           "objectTypeApiName": "ShiharaiJurisdiction",
           "status": "ACTIVE"
         },
         {
-          "apiName": "verdicts",
+          "apiName": "constrainedProposals",
           "cardinality": "MANY",
-          "displayName": "verdicts",
-          "linkTypeRid": "ri.ShiharaiLaw.law-enforced-by-verdict.ShiharaiVerdict",
-          "objectTypeApiName": "ShiharaiVerdict",
+          "displayName": "constrainedProposals",
+          "linkTypeRid": "ri.ShiharaiLaw.law-constrains-proposal.ShiharaiProposal",
+          "objectTypeApiName": "ShiharaiProposal",
           "status": "ACTIVE"
         }
       ],
@@ -1315,22 +1568,22 @@
         "aliases": [],
         "apiName": "ShiharaiLaw",
         "datasources": [],
-        "description": "A legal rule or statute that the governor enforces during verdict evaluation.",
-        "displayName": "Law",
+        "description": "An enacted law or regulation that constrains payment decisions within a jurisdiction.",
+        "displayName": "Payment Law",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "lawId",
+        "primaryKey": "entityId",
         "properties": {
-          "constraintType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConstraintType",
-            "rid": "ri.ShiharaiLaw.constraintType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiharaiLaw.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1373,6 +1626,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShiharaiLaw.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1397,48 +1662,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionId": {
+          "isEnforced": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "JurisdictionId",
-            "rid": "ri.ShiharaiLaw.jurisdictionId",
+            "displayName": "IsEnforced",
+            "rid": "ri.ShiharaiLaw.isEnforced",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lawId": {
+          "lawBody": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LawId",
-            "rid": "ri.ShiharaiLaw.lawId",
+            "displayName": "LawBody",
+            "rid": "ri.ShiharaiLaw.lawBody",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lawName": {
+          "lawIdentifier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LawName",
-            "rid": "ri.ShiharaiLaw.lawName",
+            "displayName": "LawIdentifier",
+            "rid": "ri.ShiharaiLaw.lawIdentifier",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severity": {
+          "lawTitle": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Severity",
-            "rid": "ri.ShiharaiLaw.severity",
+            "displayName": "LawTitle",
+            "rid": "ri.ShiharaiLaw.lawTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiharaiLaw.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiharaiLaw.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1472,14 +1761,14 @@
         },
         "rid": "ri.ShiharaiLaw",
         "status": "ACTIVE",
-        "titleProperty": "lawId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShiharaiLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1491,8 +1780,8 @@
           "apiName": "verdict",
           "cardinality": "ONE",
           "displayName": "verdict",
-          "foreignKeyPropertyApiName": "verdictId",
-          "linkTypeRid": "ri.ShiharaiVerdict.verdict-produced-ledger-entry.ShiharaiLedgerEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShiharaiVerdict.verdict-recorded-in-ledger.ShiharaiLedgerEntry",
           "objectTypeApiName": "ShiharaiVerdict",
           "status": "ACTIVE"
         }
@@ -1501,7 +1790,7 @@
         "aliases": [],
         "apiName": "ShiharaiLedgerEntry",
         "datasources": [],
-        "description": "An append-only record of a scheduling or release decision.",
+        "description": "An append-only ledger record capturing a payment decision event.",
         "displayName": "Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1509,14 +1798,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "entityId",
         "properties": {
-          "amount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Amount",
-            "rid": "ri.ShiharaiLedgerEntry.amount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiharaiLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1547,12 +1836,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.ShiharaiLedgerEntry.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.ShiharaiLedgerEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entrySequence": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EntrySequence",
+            "rid": "ri.ShiharaiLedgerEntry.entrySequence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventPayload": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventPayload",
+            "rid": "ri.ShiharaiLedgerEntry.eventPayload",
             "status": {
               "type": "active"
             },
@@ -1595,12 +1908,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "immutable": {
+          "isImmutable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Immutable",
-            "rid": "ri.ShiharaiLedgerEntry.immutable",
+            "displayName": "IsImmutable",
+            "rid": "ri.ShiharaiLedgerEntry.isImmutable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiharaiLedgerEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1613,6 +1938,18 @@
             },
             "displayName": "RecordedAt",
             "rid": "ri.ShiharaiLedgerEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiharaiLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1642,30 +1979,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdictId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerdictId",
-            "rid": "ri.ShiharaiLedgerEntry.verdictId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ShiharaiLedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShiharaiProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1677,7 +2002,7 @@
           "apiName": "invoice",
           "cardinality": "ONE",
           "displayName": "invoice",
-          "foreignKeyPropertyApiName": "invoiceId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ShiharaiInvoice.invoice-has-proposal.ShiharaiProposal",
           "objectTypeApiName": "ShiharaiInvoice",
           "status": "ACTIVE"
@@ -1688,6 +2013,15 @@
           "displayName": "verdicts",
           "linkTypeRid": "ri.ShiharaiProposal.proposal-received-verdict.ShiharaiVerdict",
           "objectTypeApiName": "ShiharaiVerdict",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "law",
+          "cardinality": "ONE",
+          "displayName": "law",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShiharaiLaw.law-constrains-proposal.ShiharaiProposal",
+          "objectTypeApiName": "ShiharaiLaw",
           "status": "ACTIVE"
         }
       ],
@@ -1703,8 +2037,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proposalId",
+        "primaryKey": "entityId",
         "properties": {
+          "advisorRationale": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdvisorRationale",
+            "rid": "ri.ShiharaiProposal.advisorRationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiharaiProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1723,6 +2081,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShiharaiProposal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShiharaiProposal.entityId",
             "status": {
               "type": "active"
             },
@@ -1753,24 +2123,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invoiceId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvoiceId",
-            "rid": "ri.ShiharaiProposal.invoiceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProposalId",
-            "rid": "ri.ShiharaiProposal.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiharaiProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1789,6 +2147,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "proposedCurrency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposedCurrency",
+            "rid": "ri.ShiharaiProposal.proposedCurrency",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "proposedDate": {
             "dataType": {
               "type": "timestamp"
@@ -1801,12 +2171,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rationale": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Rationale",
-            "rid": "ri.ShiharaiProposal.rationale",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiharaiProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1840,14 +2210,14 @@
         },
         "rid": "ri.ShiharaiProposal",
         "status": "ACTIVE",
-        "titleProperty": "proposalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShiharaiVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1859,7 +2229,7 @@
           "apiName": "proposal",
           "cardinality": "ONE",
           "displayName": "proposal",
-          "foreignKeyPropertyApiName": "proposalId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ShiharaiProposal.proposal-received-verdict.ShiharaiVerdict",
           "objectTypeApiName": "ShiharaiProposal",
           "status": "ACTIVE"
@@ -1868,17 +2238,8 @@
           "apiName": "ledgerEntries",
           "cardinality": "MANY",
           "displayName": "ledgerEntries",
-          "linkTypeRid": "ri.ShiharaiVerdict.verdict-produced-ledger-entry.ShiharaiLedgerEntry",
+          "linkTypeRid": "ri.ShiharaiVerdict.verdict-recorded-in-ledger.ShiharaiLedgerEntry",
           "objectTypeApiName": "ShiharaiLedgerEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "law",
-          "cardinality": "ONE",
-          "displayName": "law",
-          "foreignKeyPropertyApiName": "lawId",
-          "linkTypeRid": "ri.ShiharaiLaw.law-enforced-by-verdict.ShiharaiVerdict",
-          "objectTypeApiName": "ShiharaiLaw",
           "status": "ACTIVE"
         }
       ],
@@ -1886,7 +2247,7 @@
         "aliases": [],
         "apiName": "ShiharaiVerdict",
         "datasources": [],
-        "description": "An independent governor decision that either permits or refuses a payment proposal.",
+        "description": "An independent Governor decision that either permits or refuses a payment proposal.",
         "displayName": "Governor Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -1894,14 +2255,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verdictId",
+        "primaryKey": "entityId",
         "properties": {
-          "conformanceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConformanceScore",
-            "rid": "ri.ShiharaiVerdict.conformanceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiharaiVerdict.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conformanceDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConformanceDigest",
+            "rid": "ri.ShiharaiVerdict.conformanceDigest",
             "status": {
               "type": "active"
             },
@@ -1932,24 +2305,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decision": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Decision",
-            "rid": "ri.ShiharaiVerdict.decision",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShiharaiVerdict.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShiharaiVerdict.entityId",
             "status": {
               "type": "active"
             },
@@ -1980,24 +2353,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lawId": {
+          "governorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LawId",
-            "rid": "ri.ShiharaiVerdict.lawId",
+            "displayName": "GovernorId",
+            "rid": "ri.ShiharaiVerdict.governorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.ShiharaiVerdict.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiharaiVerdict.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2010,6 +2383,18 @@
             },
             "displayName": "RefusalReason",
             "rid": "ri.ShiharaiVerdict.refusalReason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiharaiVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2040,12 +2425,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdictId": {
+          "verdictOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictId",
-            "rid": "ri.ShiharaiVerdict.verdictId",
+            "displayName": "VerdictOutcome",
+            "rid": "ri.ShiharaiVerdict.verdictOutcome",
             "status": {
               "type": "active"
             },
@@ -2055,57 +2440,179 @@
         },
         "rid": "ri.ShiharaiVerdict",
         "status": "ACTIVE",
-        "titleProperty": "verdictId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shiharaiActorOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shiharaiActorOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shiharai-actor-ontology-to-repository-anchor.ShiharaiInvoice",
+          "objectTypeApiName": "ShiharaiInvoice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shiharaiActorOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shiharaiActorOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shiharai-actor-ontology-to-canonical-parent.ShiharaiInvoice",
+          "objectTypeApiName": "ShiharaiInvoice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShiharaiActor",
-    "description": "Governed decision layer for accounts-payable scheduling and release, where an advisor proposes, a governor refuses, and an append-only ledger records both.",
+    "description": "Governed decision layer for accounts-payable scheduling and release, where an advisor proposes, an independent Governor may refuse, and an append-only ledger records both outcomes.",
     "displayName": "Shiharai Actor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shiharai-actor-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

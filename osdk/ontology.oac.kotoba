@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.shiharaiactor.ontology
+(ontology cloud.itonami.shiharaiactorontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shiharai-actor")
-  (:iri-base "https://itonami.cloud/ns/shiharai-actor#")
+  (:iri-base "https://itonami.cloud/ns/shiharai-actor-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :shiharai-actor/ShiharaiInvoice
+  (class :shiharai-actor-ontology/ShiharaiInvoice
     (:extends [:kotoba/Resource])
-    (:implements [:shiharai-actor/DomainGovernedArtifact])
-    (:primary-key :shiharai-actor/invoiceId)
-    (:required [:shiharai-actor/invoiceId :shiharai-actor/supplierName :shiharai-actor/totalAmount :shiharai-actor/issueDate :shiharai-actor/currency])
-    (:invariant "An advisor may produce at most one proposal per invoice and must never mutate ledger state.")
-    (:meaning "Advisor node that may only propose payments; never executes or releases."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shiharai-actor-ontology/entityId)
+    (:required [:shiharai-actor-ontology/entityId :shiharai-actor-ontology/supplierName :shiharai-actor-ontology/invoiceNumber :shiharai-actor-ontology/totalAmount :shiharai-actor-ontology/currencyCode :shiharai-actor-ontology/invoiceDate :shiharai-actor-ontology/dueDate])
+    (:invariant "An advisor may produce at most one proposal per invoice and must never directly mutate ledger state.")
+    (:meaning "Advisor node that may only propose payments; cannot schedule or release funds."))
 
-  (class :shiharai-actor/ShiharaiProposal
+  (class :shiharai-actor-ontology/ShiharaiProposal
     (:extends [:kotoba/Resource])
-    (:implements [:shiharai-actor/DomainGovernedArtifact])
-    (:primary-key :shiharai-actor/proposalId)
-    (:required [:shiharai-actor/proposalId :shiharai-actor/proposedAmount :shiharai-actor/proposedDate :shiharai-actor/rationale :shiharai-actor/invoiceId])
-    (:invariant "A governor verdict must be produced independently of the advisor and must pass conformance-failure checks before emission.")
-    (:meaning "Independent governor that can refuse any proposal; operates without advisor input."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shiharai-actor-ontology/entityId)
+    (:required [:shiharai-actor-ontology/entityId :shiharai-actor-ontology/proposedAmount :shiharai-actor-ontology/proposedCurrency :shiharai-actor-ontology/proposedDate :shiharai-actor-ontology/advisorRationale])
+    (:invariant "A Governor must be distinct from the Advisor that produced the proposal; self-governance is forbidden.")
+    (:meaning "Independent Governor that can refuse or permit a payment proposal but cannot create proposals."))
 
-  (class :shiharai-actor/ShiharaiVerdict
+  (class :shiharai-actor-ontology/ShiharaiVerdict
     (:extends [:kotoba/Resource])
-    (:implements [:shiharai-actor/DomainGovernedArtifact])
-    (:primary-key :shiharai-actor/verdictId)
-    (:required [:shiharai-actor/verdictId :shiharai-actor/decision :shiharai-actor/refusalReason :shiharai-actor/conformanceScore :shiharai-actor/decidedAt :shiharai-actor/proposalId :shiharai-actor/lawId])
-    (:invariant "Ledger entries are immutable once appended; no entry may be modified or deleted.")
-    (:meaning "Append-only ledger recording all scheduling and release decisions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shiharai-actor-ontology/entityId)
+    (:required [:shiharai-actor-ontology/entityId :shiharai-actor-ontology/verdictOutcome :shiharai-actor-ontology/governorId :shiharai-actor-ontology/refusalReason :shiharai-actor-ontology/conformanceDigest :shiharai-actor-ontology/decidedAt])
+    (:invariant "Ledger entries are append-only; no entry may be modified or deleted after recording.")
+    (:meaning "Append-only ledger that records all decision events immutably."))
 
-  (class :shiharai-actor/ShiharaiLedgerEntry
+  (class :shiharai-actor-ontology/ShiharaiLedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:shiharai-actor/DomainGovernedArtifact])
-    (:primary-key :shiharai-actor/entryId)
-    (:required [:shiharai-actor/entryId :shiharai-actor/eventType :shiharai-actor/recordedAt :shiharai-actor/immutable :shiharai-actor/amount :shiharai-actor/verdictId])
-    (:invariant "A payment proposal must fall within the active jurisdiction's ceiling amount to be eligible for a permit verdict.")
-    (:meaning "Jurisdictional boundary that constrains payment processing scope."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shiharai-actor-ontology/entityId)
+    (:required [:shiharai-actor-ontology/entityId :shiharai-actor-ontology/entrySequence :shiharai-actor-ontology/eventType :shiharai-actor-ontology/eventPayload :shiharai-actor-ontology/recordedAt :shiharai-actor-ontology/isImmutable])
+    (:invariant "A jurisdiction must be active (isActive=true) before any law or proposal can reference it.")
+    (:meaning "Registry of active jurisdictions that define legal scope and payment ceilings."))
 
-  (class :shiharai-actor/ShiharaiJurisdiction
+  (class :shiharai-actor-ontology/ShiharaiJurisdiction
     (:extends [:kotoba/Resource])
-    (:implements [:shiharai-actor/DomainGovernedArtifact])
-    (:primary-key :shiharai-actor/jurisdictionId)
-    (:required [:shiharai-actor/jurisdictionId :shiharai-actor/regionCode :shiharai-actor/active :shiharai-actor/ceilingAmount :shiharai-actor/effectiveFrom])
-    (:invariant "A blocking or absolute severity law violation must always result in a refuse verdict regardless of other conditions.")
-    (:meaning "Legal constraint enforced by the governor during verdict evaluation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shiharai-actor-ontology/entityId)
+    (:required [:shiharai-actor-ontology/entityId :shiharai-actor-ontology/jurisdictionCode :shiharai-actor-ontology/jurisdictionName :shiharai-actor-ontology/registeredAt :shiharai-actor-ontology/isActive :shiharai-actor-ontology/maxPaymentCeiling])
+    (:invariant "A law must be enacted within a registered jurisdiction before it can constrain any proposal.")
+    (:meaning "Law enactment process that binds regulations to jurisdictional governance."))
 
-  (class :shiharai-actor/ShiharaiLaw
+  (class :shiharai-actor-ontology/ShiharaiLaw
     (:extends [:kotoba/Resource])
-    (:implements [:shiharai-actor/DomainGovernedArtifact])
-    (:primary-key :shiharai-actor/lawId)
-    (:required [:shiharai-actor/lawId :shiharai-actor/lawName :shiharai-actor/constraintType :shiharai-actor/severity :shiharai-actor/enactedAt :shiharai-actor/jurisdictionId])
-    (:invariant "The advisor and governor must not share mutable state; handoff occurs only through immutable proposal and verdict artifacts.")
-    (:meaning "Boundary between the advisor and governor ensuring no shared mutable state."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shiharai-actor-ontology/entityId)
+    (:required [:shiharai-actor-ontology/entityId :shiharai-actor-ontology/lawIdentifier :shiharai-actor-ontology/lawTitle :shiharai-actor-ontology/lawBody :shiharai-actor-ontology/enactedAt :shiharai-actor-ontology/isEnforced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An enacted law or regulation that constrains payment decisions within a jurisdiction."))
 
-  (relation :shiharai-actor/invoiceHasProposal
-    (:from :shiharai-actor/ShiharaiInvoice)
-    (:to :shiharai-actor/ShiharaiProposal)
-    (:foreign-key :shiharai-actor/invoiceId))
+  (relation :shiharai-actor-ontology/invoiceHasProposal
+    (:from :shiharai-actor-ontology/ShiharaiInvoice)
+    (:to :shiharai-actor-ontology/ShiharaiProposal)
+    (:foreign-key :shiharai-actor-ontology/entityId))
 
-  (relation :shiharai-actor/proposalReceivedVerdict
-    (:from :shiharai-actor/ShiharaiProposal)
-    (:to :shiharai-actor/ShiharaiVerdict)
-    (:foreign-key :shiharai-actor/proposalId))
+  (relation :shiharai-actor-ontology/proposalReceivedVerdict
+    (:from :shiharai-actor-ontology/ShiharaiProposal)
+    (:to :shiharai-actor-ontology/ShiharaiVerdict)
+    (:foreign-key :shiharai-actor-ontology/entityId))
 
-  (relation :shiharai-actor/verdictProducedLedgerEntry
-    (:from :shiharai-actor/ShiharaiVerdict)
-    (:to :shiharai-actor/ShiharaiLedgerEntry)
-    (:foreign-key :shiharai-actor/verdictId))
+  (relation :shiharai-actor-ontology/verdictRecordedInLedger
+    (:from :shiharai-actor-ontology/ShiharaiVerdict)
+    (:to :shiharai-actor-ontology/ShiharaiLedgerEntry)
+    (:foreign-key :shiharai-actor-ontology/entityId))
 
-  (relation :shiharai-actor/jurisdictionConstrainsLaw
-    (:from :shiharai-actor/ShiharaiJurisdiction)
-    (:to :shiharai-actor/ShiharaiLaw)
-    (:foreign-key :shiharai-actor/jurisdictionId))
+  (relation :shiharai-actor-ontology/jurisdictionGovernsLaw
+    (:from :shiharai-actor-ontology/ShiharaiJurisdiction)
+    (:to :shiharai-actor-ontology/ShiharaiLaw)
+    (:foreign-key :shiharai-actor-ontology/entityId))
 
-  (relation :shiharai-actor/lawEnforcedByVerdict
-    (:from :shiharai-actor/ShiharaiLaw)
-    (:to :shiharai-actor/ShiharaiVerdict)
-    (:foreign-key :shiharai-actor/lawId))
+  (relation :shiharai-actor-ontology/lawConstrainsProposal
+    (:from :shiharai-actor-ontology/ShiharaiLaw)
+    (:to :shiharai-actor-ontology/ShiharaiProposal)
+    (:foreign-key :shiharai-actor-ontology/entityId))
 
-  (action :shiharai-actor/propose-shiharai
-    (:target :shiharai-actor/ShiharaiProposal)
+  (cross-relation :shiharai-actor-ontology/shiharaiActorOntologyToRepositoryAnchor
+    (:from :shiharai-actor-ontology/ShiharaiInvoice)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shiharai-actor-ontology/repositoryAnchorId))
+
+  (cross-relation :shiharai-actor-ontology/shiharaiActorOntologyToCanonicalParent
+    (:from :shiharai-actor-ontology/ShiharaiInvoice)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shiharai-actor-ontology/canonicalTargetId))
+
+  (action :shiharai-actor-ontology/propose-shiharai
+    (:target :shiharai-actor-ontology/ShiharaiProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new payment proposal against an invoice, acting as the advisor node."))
+    (:meaning "Creates a new payment proposal from an advisor node against an invoice, recording the proposed amount, date, and rationale."))
 
-  (action :shiharai-actor/govern-verdict
-    (:target :shiharai-actor/ShiharaiVerdict)
+  (action :shiharai-actor-ontology/govern-verdict
+    (:target :shiharai-actor-ontology/ShiharaiVerdict)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Evaluate a proposal against jurisdiction and law constraints and emit a permit or refuse verdict."))
+    (:meaning "Records an independent Governor decision (PERMIT, REFUSE, or ESCALATE) on a payment proposal, applying conformance checks and egress posture."))
 
-  (action :shiharai-actor/append-ledger-entry
-    (:target :shiharai-actor/ShiharaiLedgerEntry)
+  (action :shiharai-actor-ontology/append-ledger-entry
+    (:target :shiharai-actor-ontology/ShiharaiLedgerEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Append an immutable record to the ledger when a verdict is issued."))
+    (:meaning "Appends an immutable event record to the append-only ledger, capturing a decision event with its full payload."))
 
-  (action :shiharai-actor/register-jurisdiction
-    (:target :shiharai-actor/ShiharaiJurisdiction)
+  (action :shiharai-actor-ontology/register-jurisdiction
+    (:target :shiharai-actor-ontology/ShiharaiJurisdiction)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new jurisdiction with its ceiling amount and effective date."))
+    (:meaning "Registers a new payment jurisdiction with its code, name, and maximum payment ceiling."))
 
-  (action :shiharai-actor/enact-law
-    (:target :shiharai-actor/ShiharaiLaw)
+  (action :shiharai-actor-ontology/enact-law
+    (:target :shiharai-actor-ontology/ShiharaiLaw)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new legal constraint that the governor must enforce."))
+    (:meaning "Enacts a new payment law or regulation within a jurisdiction, binding it to the governance pipeline."))
 
 )
